@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自由點餐系統（座號版）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🍔 自由點餐系統</h1>
+
+  <!-- 使用者端 -->
+  <div id="user-section">
+    <h2>輸入座號 (1~31)</h2>
+    <input type="number" id="seat-number" min="1" max="31" placeholder="座號">
+    <button onclick="loadSeatOrders()">確認座號</button>
+
+    <div id="order-input" style="display:none;">
+      <h2>輸入餐點與價錢</h2>
+      <div class="input-item">
+        <input type="text" id="dish-name" placeholder="餐點名稱">
+        <input type="number" id="dish-price" placeholder="價錢" min="1">
+      </div>
+      <button onclick="submitOrder()">送出訂單</button>
+
+      <div id="order-list">
+        <h3>您的訂單：</h3>
+        <ul id="order-items"></ul>
+        <p>總金額：<span id="total">0</span> 元</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 管理者端 -->
+  <div id="admin-section">
+    <h2>管理者登入</h2>
+    <input type="password" id="admin-password" placeholder="輸入密碼">
+    <button onclick="viewAllOrders()">查看所有訂單</button>
+    <div id="all-orders"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
